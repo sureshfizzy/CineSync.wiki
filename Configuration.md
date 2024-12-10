@@ -87,6 +87,7 @@ MOUNT_CHECK_INTERVAL=30  # Check every 30 seconds
 - `RENAME_ENABLED`: Enable file renaming based on metadata
 
 ### `RENAME_TAGS`
+```
 - **Description**: Specify additional tags to include in filename
 - **Available Categories**:
   1. `VideoCodecs`: e.g., x264, x265, H.264
