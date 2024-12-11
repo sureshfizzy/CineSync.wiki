@@ -17,7 +17,7 @@ services:
       - .cache:/cache
       - type: bind
         source: /mnt
-        target: /media
+        target: /media1
       - type: bind
         source: /home/zurg
         target: /zurg
