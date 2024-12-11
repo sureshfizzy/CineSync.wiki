@@ -65,7 +65,6 @@ python3 MediaHub/main.py "/path/to/your/media/file" --auto-select
 ```
 
 This will save you time by letting the script automatically choose the most relevant option.
-```
 
 ### Key Improvements:
 - **Clear sectioning**: I separated each platform (Linux and Windows) for clarity.
