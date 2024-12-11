@@ -1,6 +1,10 @@
 # Usage Guide
 
-## Running CineSync
+## Running CineSync on Local Systems without docker
+
+**Note:** All menu option features are fully configurable through the `.env` file. If you're using Docker, ensure that the configurations are set correctly within the `.env` file before pulling your Docker images. RTM (RealTime-Monitor) will be started automatically once the full scan is completed.
+
+CineSync provides a user-friendly interface for managing your debrid library. Upon running the script, you'll be presented with a main menu where you can choose from various options.
 
 ### Linux
 ```bash
@@ -12,31 +16,22 @@ python3 CineSync.py
 python CineSync.py
 ```
 
-## Main Menu Options
+![Main Menu](Screenshots/main_menu.png)
 
-1. **Edit .env file**
-   - Update basic configurations
-   - Modify paths, API keys, and advanced settings
+- **1) Edit .env file:** Update Basic Configurations in this file.
 
-2. **Full Library Scan**
-   - Comprehensive library scanning
-   - Creates symlinks for all media files
-   - Organizes by season and collection
+- **2) Full Library Scan:** Perform a comprehensive scan of your entire library.
 
-3. **Real-Time Monitoring** (Added along with main script. Not needed anymore)
-   - Automatically track library changes
-   - Configurable scan interval
-   - Creates symlinks for new files
+<div style="display: flex; justify-content: space-between;">
+  <img src="Screenshots/Full_Library_Scan.png" alt="Full_Scan" width="400"/>
+  <img src="Screenshots/Full_Scan_OP.png" alt="Full_ScanOP" width="400"/>
+  <img src="Screenshots/Full_Scan_OP2.png" alt="Full_ScanOP2" width="400"/>
+  <img src="Screenshots/Full_Scan_OP3.png" alt="Full_ScanOP3" width="400"/>
+</div>
 
-4. **Remove Broken Symlinks**  (Added along with main script. Not needed anymore)
-   - Clean up invalid symbolic links
-   - Helps maintain a tidy library
+- **3) Remove Broken Symlinks :** Identify and remove broken symbolic links within your library.
 
-5. **TMDB Renamer** (Added along with main script. Not needed anymore)
-   - Rename files using TMDb metadata
-   - Standardize file naming conventions
-
-Here's an improved version of the instructions with better formatting and clarity:
+- **4) Exit:** Quit the CineSync application.
 
 # Single File/Folder Symlink Creation
 
