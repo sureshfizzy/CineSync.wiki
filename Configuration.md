@@ -84,6 +84,7 @@ MOUNT_CHECK_INTERVAL=30  # Check every 30 seconds
 ### Folder ID and Renaming Options
 - `TMDB_FOLDER_ID`: Organize folders using TMDb IDs
 - `IMDB_FOLDER_ID`: Organize folders using IMDb IDs
+- `TVDB_FOLDER_ID`: Organize folders using TVDB IDs for shows
 - `RENAME_ENABLED`: Enable file renaming based on metadata
 
 ### `RENAME_TAGS`
@@ -98,10 +99,10 @@ MOUNT_CHECK_INTERVAL=30  # Check every 30 seconds
   6. `Resolution`: 720p, 1080p, 4K
   7. `MovieVersions`: Director's Cut, Extended
   8. `StreamingServices`: Netflix, Amazon
-  9. `ValidLanguages`: EN, FR, JP
-
-**Rename Tag Examples:**
+  9. `Languages`: EN, FR, JP, etc ..
 ```
+**Rename Tag Examples:**
+
 # Basic TMDb ID naming
 RENAME_TAGS=TMDB
 
@@ -127,7 +128,7 @@ RENAME_TAGS=VideoCodec,AudioCodec,AudioAtmos,DynamicRange,AudioChannels,Resoluti
 - **Description**: Highlights the video resolution
 
 #### 3. Comprehensive Configuration: `RENAME_TAGS=VideoCodec,DynamicRange,AudioCodec,AudioChannels,StreamingServices,Languages`
-- **Output**: `Bird Box Barcelona (2023) [H265] [HDR] [ATMOS] [DDP5.1] [NF] [ENGLISH+HINDI].mkv`
+- **Output**: `Bird Box Barcelona (2023) [H265] [HDR] [ATMOS] [DDP5.1] [NF] [EN+HI].mkv`
 - **Breakdown**:
   - `H.265`: Video Codec
   - `HDR-DV`: Dynamic Range (HDR with Dolby Vision)
@@ -240,3 +241,9 @@ By adjusting `DB_THROTTLE_RATE` and `DB_BATCH_SIZE`, you can:
 Adjusting `DB_MAX_WORKERS` and `DB_MAX_RETRIES` can help in achieving optimal parallel processing and ensuring that temporary failures are handled effectively.
 
 **Pro Tip**: Always test configurations in a controlled environment before full deployment!
+
+## Next Steps
+
+1. [Installation](Installation)
+3. [Plex/Jellyfin/Emby Volumes](Volumes)
+2. [Learn about usage](Usage)

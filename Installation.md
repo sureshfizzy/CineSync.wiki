@@ -109,5 +109,5 @@ docker compose ps cinesync
 
 ## Next Steps
 
-1. [Configure your .env file](Configuration)
+1. [Plex/Jellyfin/Emby Volumes](Volumes)
 2. [Learn about usage](Usage)
