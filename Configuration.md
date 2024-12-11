@@ -1,5 +1,44 @@
 # Media Sync Tool Configuration Guide
 
+## Configuration Variables
+
+Make sure to edit the `.env` file before running the script. Below are the configurable variables used in the script, along with their descriptions and default values:
+
+| Variable                        | Description                                                                                                                   | Default Value                  |
+|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
+| `SOURCE_DIR`                    | The directory path where the source files are located. Multiple directories can be specified, separated by commas. Use `\` for Windows paths. | `/path/to/files`               |
+| `DESTINATION_DIR`               | The path to the destination directory where the symlinks or files will be placed. Use `\` for Windows paths. | `/path/to/destination`         |
+| `LOG_LEVEL`                     | Defines the level of logging. Available options: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.                           | `INFO`                         |
+| `CINESYNC_LAYOUT`                | Files will be separated only into 'Movies' and 'Shows' directories under the destination path |`false'|
+| `USE_SOURCE_STRUCTURE`          | The original folder structure from the source directory will be preserved |`false'|
+| `RENAME_ENABLED`                | Enable or disable file renaming functionality based on TMDb data.                                                              | `false`                        |
+| `RENAME_TAGS`                    | Specify which tags from predefined categories to include in the filename. Categories include: VideoCodec, AudioCodec, AudioAtmos, DynamicRange, AudioChannels, Resolutions, MovieVersions, StreamingServices, ValidLanguages Leave empty to disable additional tag inclusion in filenames.      |`Resolutions`|
+| `RCLONE_MOUNT`                | The system will verify if directories are properly mounted via rclone and wait for mount points to become available before processing. This is useful when working with remote storage mounted via rclone      |`false`|
+| `TMDB_API_KEY`                  | Your TMDb API key (short version, not the full read access token). Obtain this key from your TMDb account settings.           | `your-api-key`                 |
+| `ANIME_SCAN`                    | The system will apply specialized rules for identifying and processing anime files.      |`false`|
+| `TMDB_FOLDER_ID`                | Uses TMDB folder id structure.      |`false`|
+| `IMDB_FOLDER_ID`                | Uses IMDB folder id structure.      |`false`|
+| `TVDB_FOLDER_ID`                | Uses TVDB folder id structure.      |`false`|
+| `MOVIE_COLLECTION_ENABLED`      | Enable or disable separating movie files based on collections. When true, movies will be organized into folders according to their collections (e.g., Harry Potter series). | `false`                        |
+| `RELATIVE_SYMLINK`              | Create relative symlinks instead of absolute symlinks. When true, symlinks will use relative paths.                           | `false`                        |
+| `MAX_PROCESSES`                 | Set the maximum number of parallel processes for creating symlinks. Increase this number to speed up processing if you have a multi-core CPU. Set to 1 for single-threaded processing to minimize system load. | `1`                            |
+| `SKIP_EXTRAS_FOLDER`            | Enable or disable the creation and processing of extras folder files. When true, files meant for the 'Extras' folder will be skipped. | `true`                         |
+| `EXTRAS_MAX_SIZE_MB`            | Maximum allowed file size for extras in MB. Files larger than this limit will not be considered as extras. | `250`                         |
+| `SLEEP_TIME`                    | Sleep time (in seconds) for real-time monitoring script. Determines how frequently the script checks for changes in watch directories. | `60`                           |
+| `RCLONE_MOUNT`                  | Enable or disable rclone mount verification. When true, the system will verify if directories are properly mounted via rclone and wait for mount points to become available before processing. Useful for remote storage. | `false`                        |
+| `MOUNT_CHECK_INTERVAL`          | Interval (in seconds) for checking rclone mount availability. Only relevant when `RCLONE_MOUNT=true`. | `30`                           |
+| `SKIP_ADULT_PATTERNS`           | Enable or disable skipping specific file patterns. When true, files matching patterns defined in `utils/keywords.json` will be excluded. | `true`                         |
+
+### Database Configuration
+
+| Variable                        | Description                                                                                                                   | Default Value                  |
+|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
+| `DB_THROTTLE_RATE`              | Throttle rate for database operations (requests per second). Higher values may increase performance but also resource usage.    | `100`                          |
+| `DB_MAX_RETRIES`                | Maximum number of retries for database operations in case of failure. Set to 0 to disable retries.                             | `10`                           |
+| `DB_RETRY_DELAY`                | Delay (in seconds) between retry attempts for database operations.                                                             | `1.0`                          |
+| `DB_BATCH_SIZE`                 | Batch size for processing records from the database. Increasing this value can improve performance but may use more memory.     | `1000`                         |
+| `DB_MAX_WORKERS`                | Maximum number of parallel workers for database operations. Adjust this value based on your system’s capabilities.             | `4`                            |
+
 ## Directory Paths
 
 ### Source and Destination Directories
