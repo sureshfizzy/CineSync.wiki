@@ -70,7 +70,7 @@ RCLONE_MOUNT=true
 MOUNT_CHECK_INTERVAL=30  # Check every 30 seconds
 ```
 
-## TMDb/IMDB Configuration
+## TMDb/IMDB/TVDB Configuration
 
 ### `TMDB_API_KEY`
 - **Description**: API key for accessing TMDb services
@@ -88,7 +88,6 @@ MOUNT_CHECK_INTERVAL=30  # Check every 30 seconds
 - `RENAME_ENABLED`: Enable file renaming based on metadata
 
 ### `RENAME_TAGS`
-```
 - **Description**: Specify additional tags to include in filename
 - **Available Categories**:
   1. `VideoCodecs`: e.g., x264, x265, H.264
@@ -100,14 +99,14 @@ MOUNT_CHECK_INTERVAL=30  # Check every 30 seconds
   7. `MovieVersions`: Director's Cut, Extended
   8. `StreamingServices`: Netflix, Amazon
   9. `Languages`: EN, FR, JP, etc ..
-```
+
 **Rename Tag Examples:**
 
-# Basic TMDb ID naming
+# Basic TMDb ID naming for files
 RENAME_TAGS=TMDB
 
 # Comprehensive naming with multiple tags
-RENAME_TAGS=VideoCodecs,DynamicRange,AudioChannels
+RENAME_TAGS=VideoCodec,DynamicRange,AudioChannels
 
 # Full metadata inclusion
 RENAME_TAGS=VideoCodec,AudioCodec,AudioAtmos,DynamicRange,AudioChannels,Resolution,Languages,TMDB/IMDB (Use either tmdb or imdb based on folder id)
@@ -134,10 +133,10 @@ RENAME_TAGS=VideoCodec,AudioCodec,AudioAtmos,DynamicRange,AudioChannels,Resoluti
   - `HDR-DV`: Dynamic Range (HDR with Dolby Vision)
   - `DDP5.1`: Audio Codec and Channels (Dolby Digital Plus 5.1)
   - `NF`: Streaming Service (Netflix)
-  - `[ENGLISH+HINDI]`: Languages
+  - `[EN+HI]`: Languages
 
 #### 4. Language-Focused Configuration: `RENAME_TAGS=Languages`
-- **Output**: `Bird Box Barcelona (2023) [ENGLISH+HINDI].mkv`
+- **Output**: `Bird Box Barcelona (2023) [EN+HI].mkv`
 - **Description**: Emphasizes language and source details
 
 ## Movie Collection Settings
