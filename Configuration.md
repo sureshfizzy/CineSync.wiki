@@ -10,6 +10,8 @@ Make sure to edit the `.env` file before running the script. Below are the confi
 | `DESTINATION_DIR`               | The path to the destination directory where the symlinks or files will be placed. Use `\` for Windows paths. | `/path/to/destination`         |
 | `LOG_LEVEL`                     | Defines the level of logging. Available options: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.                           | `INFO`                         |
 | `CINESYNC_LAYOUT`                | Files will be separated only into 'Movies' and 'Shows' directories under the destination path |`false'|
+| `CUSTOM_SHOW_FOLDER`                | Custom folder name for TV shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |` CineSync/Shows'|
+| `CUSTOM_MOVIE_FOLDER`                | Custom folder name for movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies'|
 | `USE_SOURCE_STRUCTURE`          | The original folder structure from the source directory will be preserved |`false'|
 | `RENAME_ENABLED`                | Enable or disable file renaming functionality based on TMDb data.                                                              | `false`                        |
 | `RENAME_TAGS`                    | Specify which tags from predefined categories to include in the filename. Categories include: VideoCodec, AudioCodec, AudioAtmos, DynamicRange, AudioChannels, Resolutions, MovieVersions, StreamingServices, ValidLanguages Leave empty to disable additional tag inclusion in filenames.      |`Resolutions`|
@@ -28,6 +30,9 @@ Make sure to edit the `.env` file before running the script. Below are the confi
 | `RCLONE_MOUNT`                  | Enable or disable rclone mount verification. When true, the system will verify if directories are properly mounted via rclone and wait for mount points to become available before processing. Useful for remote storage. | `false`                        |
 | `MOUNT_CHECK_INTERVAL`          | Interval (in seconds) for checking rclone mount availability. Only relevant when `RCLONE_MOUNT=true`. | `30`                           |
 | `SKIP_ADULT_PATTERNS`           | Enable or disable skipping specific file patterns. When true, files matching patterns defined in `utils/keywords.json` will be excluded. | `true`                         |
+| `ENABLE_PLEX_UPDATE`                | Enable or disable Plex library updates. When true, Plex will be notified to scan for new content after files are processed.      |`false`|
+| `PLEX_URL`                | URL of your Plex Media Server. Example: `http://localhost:32400` or `https://plex.example.com:32400`      |`your-plex-url`|
+| `PLEX_TOKEN`                | The authentication token for your Plex Media Server. Obtain this token from the Plex settings.      |`your-plex-token`|
 
 ### Database Configuration
 
