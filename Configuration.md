@@ -10,12 +10,19 @@ Make sure to edit the `.env` file before running the script. Below are the confi
 | `DESTINATION_DIR`               | The path to the destination directory where the symlinks or files will be placed. Use `\` for Windows paths. | `/path/to/destination`         |
 | `LOG_LEVEL`                     | Defines the level of logging. Available options: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.                           | `INFO`                         |
 | `CINESYNC_LAYOUT`                | Files will be separated only into 'Movies' and 'Shows' directories under the destination path |`false'|
-| `CUSTOM_SHOW_FOLDER`                | Custom folder name for TV shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |` CineSync/Shows'|
+| `ANIME_SEPARATION`                | For Anime Files, it will be separated into 'AnimeMovies' and 'AnimeShows' directories under the destination path |`true'|
+| `SHOW_RESOLUTION_STRUCTURE`                | Resolution Structure for Shows will be enabled for subfolders |`true'|
+| `MOVIE_RESOLUTION_STRUCTURE`                | Resolution Structure for Movies will be enabled for subfolder  |`true'|
+| `CUSTOM_ANIME_SHOW_FOLDER`                | Custom folder name for Anime TV shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |` CineSync/Shows'|
+| `CUSTOM_MOVIE_FOLDER`                | Custom folder name for movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies'|
+| `CUSTOM_ANIME_MOVIE_FOLDER`                | Custom folder name for Anime movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies'|
 | `CUSTOM_MOVIE_FOLDER`                | Custom folder name for movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies'|
 | `USE_SOURCE_STRUCTURE`          | The original folder structure from the source directory will be preserved |`false'|
 | `RENAME_ENABLED`                | Enable or disable file renaming functionality based on TMDb data.                                                              | `false`                        |
 | `RENAME_TAGS`                    | Specify which tags from predefined categories to include in the filename. Categories include: VideoCodec, AudioCodec, AudioAtmos, DynamicRange, AudioChannels, Resolutions, MovieVersions, StreamingServices, ValidLanguages Leave empty to disable additional tag inclusion in filenames.      |`Resolutions`|
 | `RCLONE_MOUNT`                | The system will verify if directories are properly mounted via rclone and wait for mount points to become available before processing. This is useful when working with remote storage mounted via rclone      |`false`|
+| `ALLOWED_EXTENSIONS`                | Only files with these extensions will be considered for processing      |`.mp4,.mkv,.srt`|
+| `SYMLINK_CLEANUP_INTERVAL`                | This determines how frequently the script will check for changes in the watch directories. (Apart from RealTime-Monitoring File Deletion)      |`600 (in seconds)`|
 | `TMDB_API_KEY`                  | Your TMDb API key (short version, not the full read access token). Obtain this key from your TMDb account settings.           | `your-api-key`                 |
 | `ANIME_SCAN`                    | The system will apply specialized rules for identifying and processing anime files.      |`false`|
 | `TMDB_FOLDER_ID`                | Uses TMDB folder id structure.      |`false`|
