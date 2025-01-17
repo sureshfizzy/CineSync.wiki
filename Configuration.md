@@ -16,7 +16,7 @@ Make sure to edit the `.env` file before running the script. Below are the confi
 | `CUSTOM_ANIME_SHOW_FOLDER`                | Custom folder name for Anime TV shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |` CineSync/Shows`|
 | `CUSTOM_MOVIE_FOLDER`                | Custom folder name for movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies`|
 | `CUSTOM_ANIME_MOVIE_FOLDER`                | Custom folder name for Anime movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies`|
-| `CUSTOM_MOVIE_FOLDER`                | Custom folder name for movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies`|
+| `CUSTOM_SHOW_FOLDER`                | Custom folder name for shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Shows`|
 | `USE_SOURCE_STRUCTURE`          | The original folder structure from the source directory will be preserved |`false`|
 | `RENAME_ENABLED`                | Enable or disable file renaming functionality based on TMDb data.                                                              | `false`                        |
 | `RENAME_TAGS`                    | Specify which tags from predefined categories to include in the filename. Categories include: VideoCodec, AudioCodec, AudioAtmos, DynamicRange, AudioChannels, Resolutions, MovieVersions, StreamingServices, ValidLanguages Leave empty to disable additional tag inclusion in filenames.      |`Resolutions`|
