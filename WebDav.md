@@ -3,7 +3,7 @@
 CineSync now includes its own **WebDAV server**, allowing you to directly access your organized library in **Infuse, Vidhub, or any WebDAV-compatible media player**.
 
 <p align="center">
-  <img src="https://github.com/sureshfizzy/CineSync/screenshots/webdav.png" alt="WebDAV">
+  <img src="Screenshots/webdav.png" alt="WebDAV">
 </p>
 
 ## Features
@@ -15,8 +15,8 @@ CineSync now includes its own **WebDAV server**, allowing you to directly access
 - **Fully Configurable**: Enable or disable WebDAV support through environment variables.
 
 <p align="center">
-  <img src="https://github.com/sureshfizzy/CineSync/screenshots/WebDav-Browser.png" alt="WebDAV" width="45%">
-  <img src="https://github.com/sureshfizzy/CineSync/screenshots/WebDav-Shows.png" alt="WebDAV" width="45%">
+  <img src="Screenshots/WebDav-Browser.png" alt="WebDAV" width="45%">
+  <img src="Screenshots/WebDav-Shows.png" alt="WebDAV" width="45%">
 </p>
 
 ## Configuration
