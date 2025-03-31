@@ -3,7 +3,7 @@
 CineSync now includes its own **WebDAV server**, allowing you to directly access your organized library in **Infuse, Vidhub, or any WebDAV-compatible media player**.
 
 <p align="center">
-  <img src="Screenshots/webdav.png" alt="WebDAV">
+  <img src="Screenshots/CineSync-WebDav.png" alt="WebDAV">
 </p>
 
 ## Features

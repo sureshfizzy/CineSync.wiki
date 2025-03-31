@@ -52,5 +52,6 @@ Whether you're running Linux, macOS, Windows, or Docker, CineSync is designed to
 
 - [Installation](Installation)
 - [Configuration](Configuration)
+- [WebDav](WebDav)
 - [Plex/Jellyfin/Emby Volumes](Volumes)
 - [Usage Guide](Usage)
