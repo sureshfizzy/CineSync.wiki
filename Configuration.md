@@ -1,44 +1,110 @@
-# Media Sync Tool Configuration Guide
+# CineSync Configuration Guide
 
-## Configuration Variables
+CineSync offers comprehensive configuration options for customizing media organization, automation, and integration features. All settings are configured through the `.env` file or the web interface.
 
-Make sure to edit the `.env` file before running the script. Below are the configurable variables used in the script, along with their descriptions and default values:
+## Configuration Overview
 
-| Variable                        | Description                                                                                                                   | Default Value                  |
-|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
-| `SOURCE_DIR`                    | The directory path where the source files are located. Multiple directories can be specified, separated by commas. Use `\` for Windows paths. | `/path/to/files`               |
-| `DESTINATION_DIR`               | The path to the destination directory where the symlinks or files will be placed. Use `\` for Windows paths. | `/path/to/destination`         |
-| `LOG_LEVEL`                     | Defines the level of logging. Available options: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.                           | `INFO`                         |
-| `CINESYNC_LAYOUT`                | Files will be separated only into 'Movies' and 'Shows' directories under the destination path |`false`|
-| `ANIME_SEPARATION`                | For Anime Files, it will be separated into 'AnimeMovies' and 'AnimeShows' directories under the destination path |`true`|
-| `SHOW_RESOLUTION_STRUCTURE`                | Resolution Structure for Shows will be enabled for subfolders |`true`|
-| `MOVIE_RESOLUTION_STRUCTURE`                | Resolution Structure for Movies will be enabled for subfolder  |`true`|
-| `CUSTOM_ANIME_SHOW_FOLDER`                | Custom folder name for Anime TV shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |` CineSync/Shows`|
-| `CUSTOM_MOVIE_FOLDER`                | Custom folder name for movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies`|
-| `CUSTOM_ANIME_MOVIE_FOLDER`                | Custom folder name for Anime movies. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Movies`|
-| `CUSTOM_SHOW_FOLDER`                | Custom folder name for shows. This will be used only if CINESYNC_LAYOUT=true. Leave empty to use the default path. |`CineSync/Shows`|
-| `USE_SOURCE_STRUCTURE`          | The original folder structure from the source directory will be preserved |`false`|
-| `RENAME_ENABLED`                | Enable or disable file renaming functionality based on TMDb data.                                                              | `false`                        |
-| `RENAME_TAGS`                    | Specify which tags from predefined categories to include in the filename. Categories include: VideoCodec, AudioCodec, AudioAtmos, DynamicRange, AudioChannels, Resolutions, MovieVersions, StreamingServices, ValidLanguages Leave empty to disable additional tag inclusion in filenames.      |`Resolutions`|
-| `RCLONE_MOUNT`                | The system will verify if directories are properly mounted via rclone and wait for mount points to become available before processing. This is useful when working with remote storage mounted via rclone      |`false`|
-| `ALLOWED_EXTENSIONS`                | Only files with these extensions will be considered for processing      |`.mp4,.mkv,.srt`|
-| `SYMLINK_CLEANUP_INTERVAL`                | This determines how frequently the script will check for changes in the watch directories. (Apart from RealTime-Monitoring File Deletion)      |`600 (in seconds)`|
-| `TMDB_API_KEY`                  | Your TMDb API key (short version, not the full read access token). Obtain this key from your TMDb account settings.           | `your-api-key`                 |
-| `ANIME_SCAN`                    | The system will apply specialized rules for identifying and processing anime files.      |`false`|
-| `TMDB_FOLDER_ID`                | Uses TMDB folder id structure.      |`false`|
-| `IMDB_FOLDER_ID`                | Uses IMDB folder id structure.      |`false`|
-| `TVDB_FOLDER_ID`                | Uses TVDB folder id structure.      |`false`|
-| `MOVIE_COLLECTION_ENABLED`      | Enable or disable separating movie files based on collections. When true, movies will be organized into folders according to their collections (e.g., Harry Potter series). | `false`                        |
-| `RELATIVE_SYMLINK`              | Create relative symlinks instead of absolute symlinks. When true, symlinks will use relative paths.                           | `false`                        |
-| `MAX_PROCESSES`                 | Set the maximum number of parallel processes for creating symlinks. Increase this number to speed up processing if you have a multi-core CPU. Set to 1 for single-threaded processing to minimize system load. | `1`                            |
-| `SKIP_EXTRAS_FOLDER`            | Enable or disable the creation and processing of extras folder files. When true, files meant for the 'Extras' folder will be skipped. | `true`                         |
-| `SLEEP_TIME`                    | Sleep time (in seconds) for real-time monitoring script. Determines how frequently the script checks for changes in watch directories. | `60`                           |
-| `RCLONE_MOUNT`                  | Enable or disable rclone mount verification. When true, the system will verify if directories are properly mounted via rclone and wait for mount points to become available before processing. Useful for remote storage. | `false`                        |
-| `MOUNT_CHECK_INTERVAL`          | Interval (in seconds) for checking rclone mount availability. Only relevant when `RCLONE_MOUNT=true`. | `30`                           |
-| `SKIP_ADULT_PATTERNS`           | Enable or disable skipping specific file patterns. When true, files matching patterns defined in `utils/keywords.json` will be excluded. | `true`                         |
-| `ENABLE_PLEX_UPDATE`                | Enable or disable Plex library updates. When true, Plex will be notified to scan for new content after files are processed.      |`false`|
-| `PLEX_URL`                | URL of your Plex Media Server. Example: `http://localhost:32400` or `https://plex.example.com:32400`      |`your-plex-url`|
-| `PLEX_TOKEN`                | The authentication token for your Plex Media Server. Obtain this token from the Plex settings.      |`your-plex-token`|
+CineSync supports configuration through multiple methods:
+- **Environment Variables**: Set in `.env` file for persistent configuration
+- **Web Interface**: Configure settings through the modern web dashboard
+- **Command Line**: Override settings for specific operations
+- **API**: Programmatic configuration management
+
+## Core Configuration Variables
+
+Make sure to edit the `.env` file before running CineSync. Below are the configurable variables organized by category:
+
+## Essential Configuration
+
+### Core Directories
+
+| Variable | Description | Default Value | Required |
+|----------|-------------|---------------|----------|
+| `SOURCE_DIR` | Source directories containing media files (comma-separated for multiple) | `/path/to/files` | ✅ |
+| `DESTINATION_DIR` | Destination directory for organized media library | `/path/to/destination` | ✅ |
+| `TMDB_API_KEY` | TMDb API key for metadata lookup | `your-api-key` | ✅ |
+
+### Web Interface Configuration
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `CINESYNC_IP` | IP address for web interface and API | `0.0.0.0` |
+| `CINESYNC_API_PORT` | Port for API server and WebDAV | `8082` |
+| `CINESYNC_UI_PORT` | Port for web interface | `5173` |
+| `CINESYNC_AUTH_ENABLED` | Enable authentication for web interface | `true` |
+| `CINESYNC_USERNAME` | Username for web interface login | `admin` |
+| `CINESYNC_PASSWORD` | Password for web interface login | `admin` |
+
+### Logging Configuration
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `LOG_LEVEL` | Logging verbosity (DEBUG, INFO, WARNING, ERROR, CRITICAL) | `INFO` |
+
+## Media Organization Configuration
+
+### Layout Options
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `CINESYNC_LAYOUT` | Use simplified Movies/Shows layout | `false` |
+| `USE_SOURCE_STRUCTURE` | Preserve original folder structure | `false` |
+| `SHOW_RESOLUTION_STRUCTURE` | Enable resolution-based subfolders for shows | `true` |
+| `MOVIE_RESOLUTION_STRUCTURE` | Enable resolution-based subfolders for movies | `true` |
+
+### Content Separation
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `ANIME_SEPARATION` | Separate anime content into dedicated folders | `true` |
+| `4K_SEPARATION` | Separate 4K content into dedicated folders | `true` |
+| `KIDS_SEPARATION` | Separate kids/family content based on ratings | `false` |
+
+### Custom Folder Names
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `CUSTOM_MOVIE_FOLDER` | Custom folder name for movies | `CineSync/Movies` |
+| `CUSTOM_SHOW_FOLDER` | Custom folder name for TV shows | `CineSync/Shows` |
+| `CUSTOM_ANIME_MOVIE_FOLDER` | Custom folder name for anime movies | `CineSync/Movies` |
+| `CUSTOM_ANIME_SHOW_FOLDER` | Custom folder name for anime shows | `CineSync/Shows` |
+
+### File Processing
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `RENAME_ENABLED` | Enable file renaming based on metadata | `false` |
+| `RENAME_TAGS` | Tags to include in renamed files | `Resolutions` |
+| `ALLOWED_EXTENSIONS` | File extensions to process | `.mp4,.mkv,.srt` |
+| `SKIP_EXTRAS_FOLDER` | Skip processing extras folder files | `true` |
+| `SKIP_ADULT_PATTERNS` | Skip files matching adult content patterns | `true` |
+
+### Performance Settings
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `MAX_PROCESSES` | Maximum parallel processing threads | `1` |
+| `SLEEP_TIME` | Real-time monitoring interval (seconds) | `60` |
+| `SYMLINK_CLEANUP_INTERVAL` | Cleanup check interval (seconds) | `600` |
+
+## Metadata & Database Configuration
+
+### Metadata Sources
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `TMDB_FOLDER_ID` | Use TMDb IDs in folder structure | `false` |
+| `IMDB_FOLDER_ID` | Use IMDb IDs in folder structure | `false` |
+| `TVDB_FOLDER_ID` | Use TVDB IDs in folder structure | `false` |
+| `ANIME_SCAN` | Apply specialized anime detection rules | `false` |
+| `LANGUAGE` | Metadata language preference | `ENGLISH` |
+
+### Collection Management
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `MOVIE_COLLECTION_ENABLED` | Group movies by collections | `false` |
+| `RELATIVE_SYMLINK` | Create relative instead of absolute symlinks | `false` |
 
 ### Database Configuration
 
@@ -49,6 +115,36 @@ Make sure to edit the `.env` file before running the script. Below are the confi
 | `DB_RETRY_DELAY`                | Delay (in seconds) between retry attempts for database operations.                                                             | `1.0`                          |
 | `DB_BATCH_SIZE`                 | Batch size for processing records from the database. Increasing this value can improve performance but may use more memory.     | `1000`                         |
 | `DB_MAX_WORKERS`                | Maximum number of parallel workers for database operations. Adjust this value based on your system’s capabilities.             | `4`                            |
+
+## Media Server Integration
+
+### Plex Configuration
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `ENABLE_PLEX_UPDATE` | Enable automatic Plex library updates | `false` |
+| `PLEX_URL` | Plex Media Server URL | `your-plex-url` |
+| `PLEX_TOKEN` | Plex authentication token | `your-plex-token` |
+
+### Remote Storage
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `RCLONE_MOUNT` | Enable rclone mount verification | `false` |
+| `MOUNT_CHECK_INTERVAL` | Mount availability check interval (seconds) | `30` |
+
+## WebDAV Server Configuration
+
+### Server Settings
+
+| Variable | Description | Default Value |
+|----------|-------------|---------------|
+| `CINESYNC_WEBDAV` | Enable WebDAV server | `true` |
+| `WEBDAV_IP` | WebDAV server IP address | `0.0.0.0` |
+| `WEBDAV_PORT` | WebDAV server port | `8082` |
+| `WEBDAV_AUTH_ENABLED` | Enable WebDAV authentication | `true` |
+| `WEBDAV_USERNAME` | WebDAV username | `admin` |
+| `WEBDAV_PASSWORD` | WebDAV password | `admin` |
 
 ## Directory Paths
 
@@ -291,8 +387,121 @@ Adjusting `DB_MAX_WORKERS` and `DB_MAX_RETRIES` can help in achieving optimal pa
 
 **Pro Tip**: Always test configurations in a controlled environment before full deployment!
 
+## Content Categorization Examples
+
+### Kids Content Separation
+
+When `KIDS_SEPARATION=true`, CineSync automatically identifies and separates family-friendly content:
+
+#### **Supported Ratings**
+- **Movies**: G, PG (configurable threshold)
+- **TV Shows**: TV-Y, TV-Y7, TV-G, TV-PG
+
+#### **Example Organization**
+```
+Destination/
+├── Movies/
+│   ├── Regular Movies/
+│   └── Kids Movies/
+└── Shows/
+    ├── Regular Shows/
+    └── Kids Shows/
+```
+
+### 4K Content Separation
+
+When `4K_SEPARATION=true`, high-quality content is automatically organized:
+
+```
+Movies/
+├── 4K/
+│   ├── Movie Title (2023) [4K]/
+│   └── Another Movie (2024) [HDR]/
+└── Regular/
+    └── Standard Definition Movies/
+```
+
+### Anime Content Organization
+
+With `ANIME_SEPARATION=true`, anime content gets specialized handling:
+
+```
+Destination/
+├── AnimeMovies/
+│   ├── Studio Ghibli Collection/
+│   └── Individual Anime Movies/
+└── AnimeShows/
+    ├── Attack on Titan/
+    └── Other Anime Series/
+```
+
+## Advanced Configuration Examples
+
+### High-Performance Setup
+```env
+# Optimize for large libraries
+MAX_PROCESSES=8
+DB_THROTTLE_RATE=50.0
+DB_BATCH_SIZE=2000
+DB_MAX_WORKERS=8
+
+# Enable all automation
+AUTO_PROCESSING_ENABLED=true
+CINESYNC_LAYOUT=true
+4K_SEPARATION=true
+ANIME_SEPARATION=true
+KIDS_SEPARATION=true
+```
+
+### Minimal Resource Setup
+```env
+# Conservative resource usage
+MAX_PROCESSES=1
+DB_THROTTLE_RATE=5.0
+DB_BATCH_SIZE=100
+DB_MAX_WORKERS=2
+
+# Basic organization
+CINESYNC_LAYOUT=true
+USE_SOURCE_STRUCTURE=false
+```
+
+### Media Server Integration
+```env
+# Plex integration
+ENABLE_PLEX_UPDATE=true
+PLEX_URL=http://localhost:32400
+PLEX_TOKEN=your-actual-token
+
+# WebDAV for streaming
+CINESYNC_WEBDAV=true
+WEBDAV_AUTH_ENABLED=true
+WEBDAV_USERNAME=mediauser
+WEBDAV_PASSWORD=secure-password
+```
+
+## Configuration Management
+
+### Web Interface Configuration
+- Access settings through the web interface at `http://localhost:5173`
+- Real-time configuration validation and updates
+- Export/import configuration settings
+- Reset to default values when needed
+
+### Environment File Management
+- Primary configuration through `.env` file
+- Support for environment variable overrides
+- Automatic backup of configuration changes
+- Version control friendly configuration format
+
+### API Configuration
+- Programmatic configuration management via REST API
+- Real-time configuration updates without restart
+- Bulk configuration operations
+- Configuration validation and error reporting
+
 ## Next Steps
 
-1. [Installation](Installation)
-3. [Plex/Jellyfin/Emby Volumes](Volumes)
-2. [Learn about usage](Usage)
+1. [Installation Guide](Installation) - Setup and deployment
+2. [Web Interface](Web-Interface) - Web dashboard and management
+3. [Docker Volumes](Volumes) - Docker configuration for media servers
