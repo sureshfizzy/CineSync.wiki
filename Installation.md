@@ -195,7 +195,7 @@ For Windows users, you must enable Developer Mode to allow symlink creation:
 4. Restart your computer when prompted
 
 <p align="center">
-  <img src="Screenshots/DeveloperMode.png" alt="Windows Developer Mode" width="600">
+  <img src="Screenshots/Developer_Mode.png" alt="Windows Developer Mode" width="600">
 </p>
 
 ### Installation Steps
