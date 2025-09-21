@@ -37,7 +37,6 @@ docker run -d \
   --restart unless-stopped \
   -p 5173:5173 \
   -p 8082:8082 \
-  -v $(pwd)/.env:/app/.env \
   -v /path/to/your/media:/media \
   -v $(pwd)/db:/app/db \
   sureshfizzy/cinesync:latest
@@ -62,7 +61,6 @@ services:
       - TZ=UTC       # Set your timezone
     volumes:
       # Configuration and database
-      - ./.env:/app/.env
       - ./db:/app/db
       - /home:/home
       - /mnt:/mnt
@@ -120,6 +118,10 @@ docker compose exec -it cinesync /bin/bash
 Create and configure your `.env` file:
 
 ```bash
+
+# Create the db folder if it doesn't exist
+mkdir -p db && cd db
+
 # Copy example configuration
 curl -o .env https://raw.githubusercontent.com/sureshfizzy/CineSync/main/.env.example
 
