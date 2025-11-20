@@ -216,7 +216,7 @@ For Windows users, you must enable Developer Mode to allow symlink creation:
 3. **Configure Environment**
    ```bash
    # Copy example configuration
-   cp .env.example .env
+   cp .env.example db/.env
 
    # Edit configuration file with your preferred editor
    nano .env  # Linux/macOS
